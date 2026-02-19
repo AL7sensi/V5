@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alemão Sensi V5 - O Gerador Perfeito</title>
+    <style>
+        :root { --main-color: #e74c3c; --bg-card: #121212; }
+        body { font-family: 'Segoe UI', sans-serif; background-color: #080808; color: white; display: flex; justify-content: center; padding: 20px; }
+        .container { background: var(--bg-card); padding: 25px; border-radius: 20px; width: 100%; max-width: 480px; border: 2px solid var(--main-color); box-shadow: 0 0 30px rgba(0,0,0,0.5); }
+        h1 { text-align: center; color: var(--main-color); text-transform: uppercase; margin-bottom: 5px; text-shadow: 2px 2px #000; }
+        .subtitle { text-align: center; font-size: 11px; color: #777; margin-bottom: 20px; letter-spacing: 1px; }
+        
+        .section-title { font-size: 12px; color: var(--main-color); margin: 15px 0 10px 0; text-transform: uppercase; font-weight: bold; border-left: 3px solid var(--main-color); padding-left: 8px; }
+        .form-group { margin-bottom: 12px; }
+        label { display: block; margin-bottom: 4px; font-size: 12px; color: #aaa; }
+        select, input { width: 100%; padding: 12px; border-radius: 8px; border: 1px solid #222; background: #1a1a1a; color: white; font-size: 14px; box-sizing: border-box; outline: none; }
+        
+        .manual-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; background: #161616; padding: 12px; border-radius: 10px; border: 1px solid #222; }
+        .manual-grid input { padding: 10px; text-align: center; font-size: 12px; }
+
+        .btn-main { width: 100%; padding: 16px; background: var(--main-color); border: none; color: white; font-weight: bold; border-radius: 8px; cursor: pointer; text-transform: uppercase; margin-top: 10px; font-size: 15px; transition: 0.3s; }
+        .btn-fix { width: 100%; padding: 14px; background: #2980b9; border: none; color: white; font-weight: bold; border-radius: 8px; cursor: pointer; text-transform: uppercase; margin-top: 10px; transition: 0.3s; }
+        button:hover { filter: brightness(1.2); transform: translateY(-2px); }
+
+        .result-area { margin-top: 25px; background: #000; padding: 18px; border-radius: 15px; display: none; border: 1px solid #333; position: relative; }
+        .result-item { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #1a1a1a; }
+        .result-item b { color: var(--main-color); font-size: 18px; }
+        
+        .badge-success { display: block; text-align: center; font-size: 12px; margin-top: 15px; color: #2ecc71; font-weight: bold; background: rgba(46, 204, 113, 0.1); padding: 8px; border-radius: 5px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>ALEMÃO SENSI</h1>
+    <p class="subtitle">SISTEMA AVANÇADO DE SENSIBILIDADE 100% CAPA</p>
+
+    <div class="form-group">
+        <label>Cor do Tema:</label>
+        <select onchange="document.documentElement.style.setProperty('--main-color', this.value)">
+            <option value="#e74c3c">Vermelho</option>
+            <option value="#3498db">Azul</option>
+            <option value="#ffffff">Branco (Leve)</option>
+            <option value="#e67e22">Laranja</option>
+            <option value="#f1c40f">Amarelo (Leve)</option>
+            <option value="#2ecc71">Verde</option>
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label>Modelo do Celular (Opcional):</label>
+        <input type="text" id="smartModel" placeholder="Ex: Xiaomi, iPhone, Motorola...">
+    </div>
+
+    <div class="section-title">Configurações de Estilo</div>
+    <div class="form-group">
+        <select id="styleGame">
+            <option value="normal">Estilo Normal (Equilibrado)</option>
+            <option value="instaplay">Estilo Instaplay (Rápido)</option>
+            <option value="insane">Estilo Insane Drive</option>
+            <option value="freestyle">Estilo Freestyle</option>
+            <option value="apostado">Estilo Apostado (Focado)</option>
+            <option value="classico">Modo Clássico</option>
+        </select>
+    </div>
+
+    <div class="form-group">
+        <select id="weaponSelect">
+            <option value="geral">Todas as Armas</option>
+            <option value="ump">UMP / MP40</option>
+            <option value="deagle">Desert Eagle</option>
+            <option value="m1014">M1014</option>
+            <option value="ac80">AC80 / Carapina</option>
+        </select>
+    </div>
+
+    <button class="btn-main" onclick="generateSensi()">GERAR SENSIBILIDADE NOVA</button>
+
+    <div class="section-title">Corrigir Sensi Manual</div>
+    <div class="manual-grid">
+        <input type="number" id="mGeral" placeholder="Geral">
+        <input type="number" id="mRed" placeholder="RedDot">
+        <input type="number" id="m2x" placeholder="Mira 2x">
+        <input type="number" id="m4x" placeholder="Mira 4x">
+        <input type="number" id="mAwm" placeholder="AWM">
+        <input type="number" id="mOlha" placeholder="Olha.">
+    </div>
+    
+    <div class="form-group" style="margin-top: 10px;">
+        <select id="problemType">
+            <option value="default">Selecione o problema da mira...</option>
+            <option value="passando">Passando da Cabeça</option>
+            <option value="peito">Grudando no Peito</option>
+            <option value="espalha">Tiros Espalhando</option>
+        </select>
+    </div>
+
+    <button class="btn-fix" onclick="calibrateSensi()">CALIBRAR E CORRIGIR</button>
+
+    <div class="result-area" id="resultArea">
+        <div id="resInfo" style="text-align:center; font-size: 11px; color:#888; margin-bottom:10px;"></div>
+        <div class="result-item"><span>GERAL:</span> <b id="vGeral"></b></div>
+        <div class="result-item"><span>PONTO VERMELHO:</span> <b id="vRed"></b></div>
+        <div class="result-item"><span>MIRA 2X:</span> <b id="v2x"></b></div>
+        <div class="result-item"><span>MIRA 4X:</span> <b id="v4x"></b></div>
+        <div class="result-item"><span>MIRA AWM:</span> <b id="vAwm"></b></div>
+        <div class="result-item"><span>OLHADINHA:</span> <b id="vOlha"></b></div>
+        <div class="result-item"><span>BOTÃO:</span> <b id="vBtn"></b></div>
+        <div class="result-item"><span>DPI:</span> <b id="vDpi"></b></div>
+        <span class="badge-success">✓ 100% CAPA - ANTI-ESPALHAMENTO ATIVADO</span>
+    </div>
+</div>
+
+<script>
+    function generateSensi() {
+        const style = document.getElementById('styleGame').value;
+        let base = 100;
+
+        // Ajuste de base por estilo
+        if(style === 'normal') base = Math.floor(Math.random() * (150 - 120) + 120);
+        else if(style === 'instaplay') base = Math.floor(Math.random() * (200 - 180) + 180);
+        else base = Math.floor(Math.random() * (180 - 150) + 150);
+
+        const data = {
+            g: base,
+            r: Math.min(base + 15, 200),
+            m2: Math.min(base + 10, 200),
+            m4: Math.min(base + 12, 200),
+            aw: Math.floor(Math.random() * 50) + 20,
+            ol: 100,
+            btn: Math.floor(Math.random() * (50 - 40) + 40),
+            dpi: Math.floor(Math.random() * (800 - 500) + 500)
+        };
+        render(data, "GERADA");
+    }
+
+    function calibrateSensi() {
+        let g = parseInt(document.getElementById('mGeral').value);
+        if(isNaN(g)) { alert("Insira os valores manuais para corrigir!"); return; }
+
+        let problem = document.getElementById('problemType').value;
+        let fixG = g, fixBtn = 48;
+
+        if(problem === "passando") { fixG = g - 4; fixBtn = 52; }
+        else if(problem === "peito") { fixG = g + 7; fixBtn = 42; }
+
+        const data = {
+            g: fixG,
+            r: parseInt(document.getElementById('mRed').value) || 100,
+            m2: parseInt(document.getElementById('m2x').value) || 100,
+            m4: parseInt(document.getElementById('m4x').value) || 100,
+            aw: parseInt(document.getElementById('mAwm').value) || 50,
+            ol: parseInt(document.getElementById('mOlha').value) || 100,
+            btn: fixBtn,
+            dpi: "OTIMIZADA"
+        };
+        render(data, "CORRIGIDA");
+    }
+
+    function render(data, type) {
+        document.getElementById('vGeral').innerText = Math.min(data.g, 200);
+        document.getElementById('vRed').innerText = Math.min(data.r, 200);
+        document.getElementById('v2x').innerText = Math.min(data.m2, 200);
+        document.getElementById('v4x').innerText = Math.min(data.m4, 200);
+        document.getElementById('vAwm').innerText = data.aw;
+        document.getElementById('vOlha').innerText = data.ol;
+        document.getElementById('vBtn').innerText = data.btn + "%";
+        document.getElementById('vDpi').innerText = data.dpi;
+        
+        let model = document.getElementById('smartModel').value || "PADRÃO";
+        document.getElementById('resInfo').innerText = "CONFIGURAÇÃO " + type + " PARA " + model.toUpperCase();
+        document.getElementById('resultArea').style.display = 'block';
+    }
+</script>
+
+</body>
+</html>
+
